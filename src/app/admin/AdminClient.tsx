@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import type { Painting, PaintingCategory } from "@/types/painting";
@@ -37,9 +37,11 @@ export default function AdminClient() {
     setPaintings((data as Painting[]) ?? []);
   }, [supabase]);
 
-  useEffect(() => {
-    if (view === "dashboard") fetchPaintings();
-  }, [view, fetchPaintings]);
+  // Load the list whenever the dashboard is opened (from login, Back, or after saving).
+  const openDashboard = () => {
+    setView("dashboard");
+    fetchPaintings();
+  };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this painting permanently?")) return;
@@ -53,7 +55,7 @@ export default function AdminClient() {
   if (view === "login") {
     return (
       <LoginScreen
-        onLogin={() => setView("dashboard")}
+        onLogin={openDashboard}
         showToast={showToast}
       />
     );
@@ -87,7 +89,7 @@ export default function AdminClient() {
               Add Painting
             </button>
           ) : (
-            <button className="btn btn-outline" onClick={() => setView("dashboard")}>
+            <button className="btn btn-outline" onClick={openDashboard}>
               ← Back to Dashboard
             </button>
           )}
@@ -112,7 +114,7 @@ export default function AdminClient() {
           <PaintingForm
             painting={editTarget}
             supabase={supabase}
-            onSuccess={() => { setView("dashboard"); showToast(editTarget ? "Painting updated!" : "Painting added!"); }}
+            onSuccess={() => { openDashboard(); showToast(editTarget ? "Painting updated!" : "Painting added!"); }}
             showToast={showToast}
           />
         )}

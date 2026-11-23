@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
-import { cn, proxiedImage } from "@/lib/utils";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 // --- Types ---
 export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
@@ -10,8 +11,6 @@ export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
 interface FlipCardProps {
     src: string;
     index: number;
-    total: number;
-    phase: AnimationPhase;
     target: { x: number; y: number; rotation: number; scale: number; opacity: number };
     theme?: "dark" | "light";
 }
@@ -23,8 +22,6 @@ const IMG_HEIGHT = 85; // Reduced from 140
 function FlipCard({
     src,
     index,
-    total,
-    phase,
     target,
     theme = "dark",
 }: FlipCardProps) {
@@ -76,11 +73,14 @@ function FlipCard({
                     )}
                     style={{ backfaceVisibility: "hidden" }}
                 >
-                    <img
-                        src={proxiedImage(src, 640)}
+                    {/* Rendered through Next's optimizer like before; `sizes` covers the card at its
+                        largest (1.8x scale, cropped to fill) so each screen fetches only what it needs. */}
+                    <Image
+                        src={src}
                         alt={`artwork-${index}`}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
+                        fill
+                        sizes="232px"
+                        className="object-cover"
                     />
                     <div
                         className={cn(
@@ -552,8 +552,6 @@ export default function IntroAnimation({
                                 key={i}
                                 src={src}
                                 index={i}
-                                total={TOTAL_IMAGES}
-                                phase={introPhase} // Pass intro phase for initial animations
                                 target={target}
                                 theme={theme}
                             />
