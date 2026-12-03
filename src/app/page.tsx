@@ -9,8 +9,9 @@ import CallToAction from "@/components/home/CallToAction";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Aryan Mehta — Fine Art Portfolio",
-  description: "Official portfolio of Aryan Mehta, a contemporary fine artist based in Mumbai.",
+  title: { absolute: "Saish Shetmandrekar — Visual Artist" },
+  description:
+    "Official portfolio of Saish Shetmandrekar, a contemporary fine artist, portrait painter and photographer based in Goa, India.",
 };
 
 const ART = (id: string) =>
@@ -34,10 +35,10 @@ export default function HomePage() {
       {/* Section 1: Hero — Scroll Morph Hero */}
       <section className="relative w-full h-[calc(100vh-var(--nav-h))] min-h-[720px] overflow-hidden border-b border-[var(--color-border-soft)]">
         <IntroAnimation
-          introTitle="Aryan Mehta — Fine Art"
-          introSubtitle="SCROLL TO EXPLORE THE ATELIER"
-          activeHeading="Explore The Collection"
-          activeDescription="Where classical craftsmanship meets contemporary vision. Scroll through original oil, acrylic, and mixed-media masterpieces."
+          introTitle="Saish Shetmandrekar — Visual Artist"
+          introSubtitle="SCROLL TO EXPLORE MY CREATIVE WORLD"
+          activeHeading="Explore My Art & Stories"
+          activeDescription="Discover a collection of paintings, portraits, murals and photographs shaped by my artistic journey. Each creation reflects my passion for colour, culture and visual storytelling."
           theme="dark"
         />
       </section>
@@ -55,10 +56,10 @@ export default function HomePage() {
         <ArtistStatement />
       </section>
 
-      {/* Section 5: Awards & Recognition */}
+      {/* Section 5: Journey & Milestones */}
       <section
         id="section-5"
-        className="relative w-full border-y border-[var(--color-border-soft)] bg-[var(--color-surface)] pt-[clamp(5rem,10vw,9rem)]"
+        className="relative w-full border-y border-[var(--color-border-soft)] bg-[var(--color-surface)] py-[clamp(5rem,10vw,9rem)]"
       >
         <Recognition />
       </section>

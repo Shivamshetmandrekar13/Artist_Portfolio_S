@@ -54,12 +54,25 @@ export default function ExpandPage({ src, alt, eyebrow, title, scrollHint, child
 }
 
 /** Eyebrow + serif headline used at the top of each revealed block. */
-export function ExpandHeading({ eyebrow, children }: { eyebrow: string; children: ReactNode }) {
+export function ExpandHeading({
+  eyebrow,
+  children,
+  long = false,
+}: {
+  eyebrow: string;
+  children: ReactNode;
+  /** Smaller size for headlines that run past two lines. */
+  long?: boolean;
+}) {
   return (
     <>
-      <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-white/70">{eyebrow}</p>
+      <p className="text-[0.7rem] font-medium uppercase leading-relaxed tracking-[0.3em] text-white/70">{eyebrow}</p>
       <h1
-        className="mt-[clamp(0.5rem,1.5vh,1rem)] text-[clamp(2rem,min(5.5vw,7vh),4.25rem)] font-light leading-[1.05]"
+        className={`mt-[clamp(0.5rem,1.5vh,1rem)] text-balance font-light leading-[1.05] ${
+          long
+            ? "text-[clamp(1.75rem,min(4.5vw,5.5vh),3.25rem)]"
+            : "text-[clamp(2rem,min(5.5vw,7vh),4.25rem)]"
+        }`}
         style={{ fontFamily: SERIF }}
       >
         {children}

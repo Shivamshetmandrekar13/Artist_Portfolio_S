@@ -1,22 +1,22 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Brush, Frame, Gem } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Brush, Frame, PaintRoller } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
 const OFFERINGS = [
   {
-    icon: Frame,
-    title: "Original Works",
-    text: "Acquire a one-of-a-kind painting from the current collection, shipped worldwide with certificate of authenticity.",
-  },
-  {
     icon: Brush,
     title: "Commissions",
-    text: "A painting made for your space — a portrait, a place, a memory — developed together from sketch to final varnish.",
+    text: "Portraits, landscapes, meaningful places, pets and cultural themes — personalised artworks inspired by your stories, memories and ideas.",
   },
   {
-    icon: Gem,
-    title: "Limited Editions",
-    text: "Signed, numbered giclée prints on archival cotton rag, in runs of fifty or fewer.",
+    icon: PaintRoller,
+    title: "Wall Murals",
+    text: "Custom-designed murals that transform walls and spaces through colour, creativity and visual storytelling.",
+  },
+  {
+    icon: Frame,
+    title: "Originals & Prints",
+    text: "Original artworks with a certificate of authenticity, shipped worldwide on request. Fine-art prints on archival paper, signed editions for selected works.",
   },
 ];
 
@@ -36,32 +36,34 @@ export default function CallToAction() {
         />
 
         <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <SectionHeader label="Work Together" />
+          <SectionHeader label="Let’s Collaborate" />
 
-          <span className="mt-10 inline-flex items-center gap-2.5 rounded-full border border-[rgba(200,169,110,0.25)] bg-[rgba(200,169,110,0.08)] px-4 py-1.5 text-[0.6875rem] uppercase tracking-[0.18em] text-[var(--color-gold)]">
-            <span className="relative flex size-2">
+          <span className="mt-10 inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(200,169,110,0.25)] bg-[rgba(200,169,110,0.08)] px-4 py-1.5 text-[0.6875rem] uppercase tracking-[0.18em] text-[var(--color-gold)]">
+            <span className="relative flex size-2 shrink-0">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--color-gold)] opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-[var(--color-gold)]" />
             </span>
-            Now accepting commissions · Spring 2027
+            Now Accepting Art Commissions · 2026–2027
           </span>
 
-          <h2 className="mt-8 text-[clamp(2.75rem,7vw,5.5rem)] font-light leading-[0.95] tracking-[-0.01em]">
-            Let&rsquo;s bring your <em className="text-[var(--color-gold)]">vision</em> to canvas.
+          <h2 className="mt-8 text-balance text-[clamp(2.5rem,6vw,4.75rem)] font-light leading-[1] tracking-[-0.01em]">
+            Have a <em className="text-[var(--color-gold)]">story</em> to tell? Let&rsquo;s bring it to
+            life through art.
           </h2>
 
           <p className="mt-6 max-w-xl text-[1rem] leading-relaxed text-[var(--color-text-muted)]">
-            Whether you&rsquo;re a first-time collector, an interior designer, or a gallery looking for
-            new work, every conversation begins with a simple hello.
+            Whether you&rsquo;re an art collector, a first-time buyer, a portrait client, an interior
+            designer, a gallery, or a business looking for a commissioned painting or mural, every
+            project begins with a conversation.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Link href="/contact" className="btn btn-primary group justify-center">
-              Commission a painting
+              Commission an Artwork
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href="/gallery" className="btn btn-outline justify-center">
-              Explore the gallery
+              Explore My Artwork
             </Link>
           </div>
         </div>

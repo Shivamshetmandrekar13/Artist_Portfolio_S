@@ -15,16 +15,25 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aryan Mehta — Fine Art Portfolio",
-    template: "%s | Aryan Mehta",
+    default: "Saish Shetmandrekar — Visual Artist",
+    template: "%s | Saish Shetmandrekar",
   },
   description:
-    "Explore the fine art portfolio of Aryan Mehta — original paintings, limited editions, and commissions. Oil, acrylic, and mixed-media works.",
-  keywords: ["fine art", "paintings", "artist", "gallery", "oil paintings", "contemporary art"],
+    "Saish Shetmandrekar is a contemporary fine artist and photographer from Goa, India — paintings, portraits, murals and photography, with commissions open for 2026–2027.",
+  keywords: [
+    "Saish Shetmandrekar",
+    "Goa artist",
+    "portrait artist Goa",
+    "contemporary Indian painter",
+    "art commissions",
+    "wall murals Goa",
+    "oil paintings",
+    "fine art",
+  ],
   openGraph: {
     type: "website",
-    locale: "en_US",
-    siteName: "Aryan Mehta Fine Art",
+    locale: "en_IN",
+    siteName: "Saish Shetmandrekar · Saish SMK Artspace",
   },
 };
 

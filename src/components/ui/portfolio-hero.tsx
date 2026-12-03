@@ -89,20 +89,32 @@ export interface PortfolioHeroProps {
 }
 
 const NAME_CLASS =
-  "font-light text-[78px] sm:text-[120px] md:text-[160px] lg:text-[200px] leading-[0.8] tracking-[-0.02em] uppercase justify-center whitespace-nowrap";
+  "font-light leading-[0.8] tracking-[-0.02em] uppercase justify-center whitespace-nowrap";
 const NAME_STYLE: React.CSSProperties = {
   color: "var(--color-gold)",
   fontFamily: "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+  fontSize: "var(--name-fs)",
 };
+
+/**
+ * Display size for the stacked name: as large as 200px, but never wider than
+ * the screen. Cormorant capitals average ~0.66em, so the longer of the two
+ * names sets the ceiling.
+ */
+function nameFontSize(first: string, last: string) {
+  const longest = Math.max(first.length, last.length, 5);
+  const vw = Math.min(88 / (longest * 0.66), 26).toFixed(2);
+  return `min(200px, ${vw}vw)`;
+}
 
 export default function PortfolioHero({
   eyebrow = "Meet the Artist",
-  firstName = "Aryan",
-  lastName = "Mehta",
-  tagline = "Painting light, memory, and the quiet poetry of everyday life.",
-  location = "Contemporary Fine Artist · Mumbai",
+  firstName = "Saish",
+  lastName = "Shetmandrekar",
+  tagline = "Creating stories through colour, culture, and the beauty of everyday life.",
+  location = "Visual Artist & Photographer · Goa, India",
   portraitSrc = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-  portraitAlt = "Portrait of the artist",
+  portraitAlt = "Portrait of Saish Shetmandrekar",
   scrollTargetId,
   className,
 }: PortfolioHeroProps) {
@@ -133,29 +145,36 @@ export default function PortfolioHero({
         <div className="gold-line" />
       </div>
 
-      {/* Centered name with portrait */}
-      <div className="absolute left-1/2 top-1/2 w-full -translate-x-1/2 -translate-y-1/2 px-4">
-        <div className="relative text-center">
+      {/* Name with portrait. Below lg the portrait sits above the name; from lg
+          up it overlaps the middle of the two lines, sized from the name. */}
+      <div
+        className="absolute left-1/2 top-[46%] w-full -translate-x-1/2 -translate-y-1/2 px-4 lg:top-1/2"
+        style={{ "--name-fs": nameFontSize(firstName, lastName) } as React.CSSProperties}
+      >
+        <div className="relative flex flex-col items-center gap-6 text-center sm:gap-8 lg:block">
           <h2 className="sr-only">
             {firstName} {lastName}
           </h2>
-          <div>
-            <BlurText text={firstName} delay={100} animateBy="letters" className={NAME_CLASS} style={NAME_STYLE} />
-          </div>
-          <div>
-            <BlurText text={lastName} delay={100} animateBy="letters" className={NAME_CLASS} style={NAME_STYLE} />
-          </div>
 
           {/* Portrait */}
-          <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-            <div className="relative h-[120px] w-[72px] sm:h-[170px] sm:w-[100px] md:h-[210px] md:w-[124px] lg:h-[250px] lg:w-[148px] overflow-hidden rounded-full border border-[var(--color-gold-dim)] shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-transform duration-500 hover:scale-105">
+          <div className="z-10 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
+            <div className="relative h-[150px] w-[96px] sm:h-[210px] sm:w-[128px] lg:h-[calc(var(--name-fs)*1.5)] lg:w-[calc(var(--name-fs)*0.9)] overflow-hidden rounded-full border border-[var(--color-gold-dim)] shadow-[0_20px_60px_rgba(0,0,0,0.6)] transition-transform duration-500 hover:scale-105">
               <Image
                 src={portraitSrc}
                 alt={portraitAlt}
                 fill
-                sizes="(min-width: 1024px) 148px, (min-width: 768px) 124px, (min-width: 640px) 100px, 72px"
+                sizes="(min-width: 1024px) 180px, (min-width: 640px) 128px, 96px"
                 className="object-cover grayscale-[30%] transition-[filter] duration-500 hover:grayscale-0"
               />
+            </div>
+          </div>
+
+          <div>
+            <div>
+              <BlurText text={firstName} delay={100} animateBy="letters" className={NAME_CLASS} style={NAME_STYLE} />
+            </div>
+            <div>
+              <BlurText text={lastName} delay={60} animateBy="letters" className={NAME_CLASS} style={NAME_STYLE} />
             </div>
           </div>
         </div>

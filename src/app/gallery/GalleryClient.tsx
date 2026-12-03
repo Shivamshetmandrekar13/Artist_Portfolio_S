@@ -45,10 +45,10 @@ export default function GalleryClient({ paintings }: Props) {
       {/* Header */}
       <div className={styles.header}>
         <p className={styles.eyebrow}>The Collection</p>
-        <h1 className={styles.title}>Gallery</h1>
+        <h1 className={styles.title}>My Artwork</h1>
         <div className="gold-line" />
         <p className={styles.subtitle}>
-          {paintings.length} original{paintings.length !== 1 ? " works" : " work"} spanning oil, acrylic, watercolor &amp; more
+          {paintings.length} original{paintings.length !== 1 ? " works" : " work"} &middot; paintings, portraits &amp; more
         </p>
       </div>
 
@@ -151,7 +151,10 @@ export default function GalleryClient({ paintings }: Props) {
                   alt={painting.title}
                 >
                   <div className={styles.cardOverlayInner}>
-                    <span className="tag tag-gold self-start">{painting.category}</span>
+                    <span className="flex flex-wrap gap-1.5">
+                      <span className="tag tag-gold">{painting.category}</span>
+                      {!painting.is_available && <span className="tag tag-muted">Sold</span>}
+                    </span>
                     <h3 className={styles.cardTitle}>{painting.title}</h3>
                     {painting.year && <p className={styles.cardYear}>{painting.year}</p>}
                   </div>
@@ -175,7 +178,10 @@ export default function GalleryClient({ paintings }: Props) {
 function PaintingDetails({ painting }: { painting: Painting }) {
   return (
     <div className={styles.details}>
-      <span className="tag tag-gold">{painting.category}</span>
+      <span className="flex flex-wrap gap-1.5">
+        <span className="tag tag-gold">{painting.category}</span>
+        {!painting.is_available && <span className="tag tag-muted">Sold</span>}
+      </span>
       <h2 className={styles.detailsTitle}>{painting.title}</h2>
       {painting.year && <p className={styles.detailsMeta}>{painting.year}</p>}
       {painting.dimensions && <p className={styles.detailsMeta}>{painting.dimensions}</p>}
@@ -200,6 +206,12 @@ function PaintingDetails({ painting }: { painting: Painting }) {
       {painting.is_available && (
         <a href="/contact" className="btn btn-primary" style={{ marginTop: "1.5rem", justifyContent: "center" }}>
           Enquire About This Work
+        </a>
+      )}
+
+      {!painting.is_available && (
+        <a href="/contact" className="btn btn-outline" style={{ marginTop: "1.5rem", justifyContent: "center" }}>
+          Commission an Artwork
         </a>
       )}
     </div>

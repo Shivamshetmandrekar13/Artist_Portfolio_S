@@ -13,10 +13,12 @@ import {
 } from "framer-motion";
 import SectionHeader from "./SectionHeader";
 
+// The questionnaire asked for 1–2 sentences, so the quote keeps the first and
+// last of the three that were sent; the middle one is in the body below.
 const QUOTE =
-  "I paint the moments that slip between seconds — the light on a monsoon window, the hush before a city wakes. Every canvas is an attempt to hold still what refuses to stay.";
+  "I create art to express what words cannot — emotions, memories, and the beauty hidden in everyday life. Every artwork is a journey of imagination, feeling, and discovery.";
 
-const MEDIUMS = ["Oil on canvas", "Acrylic", "Mixed media", "Charcoal", "Gold leaf"];
+const MEDIUMS = ["Oil on canvas", "Mixed media", "Acrylic", "Gouache"];
 
 /** One word of the quote, brightening as the reader scrolls through its slice of the passage. */
 function Word({
@@ -100,7 +102,7 @@ export default function ArtistStatement() {
           </div>
           <figcaption className="mt-4 flex justify-between text-[0.75rem] uppercase tracking-[0.15em] text-[var(--color-text-dim)]">
             <span>The Studio</span>
-            <span>Bandra, Mumbai</span>
+            <span>Mandrem, Goa</span>
           </figcaption>
         </motion.figure>
 
@@ -113,18 +115,25 @@ export default function ArtistStatement() {
           className="flex flex-col justify-center md:col-span-6 md:col-start-7"
         >
           <h2 className="text-[clamp(2rem,3.5vw,2.75rem)] font-light">
-            Between <em className="text-[var(--color-gold)]">memory</em> and material
+            Between <em className="text-[var(--color-gold)]">colour</em> and expression
           </h2>
           <div className="mt-6 space-y-5 text-[0.975rem] leading-relaxed text-[var(--color-text-muted)]">
             <p>
-              My practice begins with observation — street corners, family rooms, the sea at dusk —
-              and ends somewhere closer to feeling. I build each painting slowly, in thin glazes and
-              heavy impasto, letting earlier layers show through like half-remembered conversations.
+              My ideas come from observing people, their expressions, the colours of nature, and the
+              stories hidden in everyday life. Through painting and portraiture, I capture the essence
+              of people, moments, and stories — finding inspiration in Goan culture, memories, and the
+              subtle beauty of ordinary moments that often go unnoticed.
             </p>
             <p>
-              Rooted in the Indian miniature tradition and shaped by European modernism, the work
-              moves between figuration and abstraction. Gold leaf marks the moments I want to keep;
-              raw canvas marks the ones I let go.
+              My process begins by building layers of colour with fast, expressive strokes and
+              impasto-like patchwork. I study how a single light source shapes form against strong
+              shadow — even in my memory drawings — with palettes drawn from the Baroque and the
+              dramatic chiaroscuro of Caravaggio.
+            </p>
+            <p>
+              I also learn from the quiet light of Vermeer, the vibrant brushwork of Monet, the
+              surreal imagination of Dalí, and the contemporary Indian vision of Sudhir Patwardhan
+              and Rathish T.
             </p>
           </div>
 
@@ -138,13 +147,13 @@ export default function ArtistStatement() {
 
           <div className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--color-border-soft)] pt-6">
             <div>
-              <p className="font-display text-3xl italic text-[var(--color-gold)]">Aryan Mehta</p>
+              <p className="font-display text-3xl italic text-[var(--color-gold)]">Saish Shetmandrekar</p>
               <p className="mt-1 text-[0.75rem] uppercase tracking-[0.15em] text-[var(--color-text-dim)]">
-                Painter · Founder of Studio AM
+                Painter · Portrait Artist · Visual Storyteller
               </p>
             </div>
             <Link href="/about" className="btn btn-ghost group">
-              Read the full story
+              Read my story
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

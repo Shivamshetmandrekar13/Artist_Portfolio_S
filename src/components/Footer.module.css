@@ -30,8 +30,9 @@
   align-items: center;
   justify-content: center;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
 }
 

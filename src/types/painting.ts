@@ -6,6 +6,7 @@ export type PaintingCategory =
   | "Digital"
   | "Charcoal"
   | "Pastel"
+  | "Gouache"
   | "Other";
 
 export interface Painting {
@@ -31,8 +32,7 @@ export const CATEGORIES: PaintingCategory[] = [
   "Acrylic",
   "Watercolor",
   "Mixed Media",
-  "Digital",
-  "Charcoal",
   "Pastel",
+  "Gouache",
   "Other",
 ];

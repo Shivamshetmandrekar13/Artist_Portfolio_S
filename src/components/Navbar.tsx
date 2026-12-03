@@ -8,8 +8,8 @@ import styles from "./Navbar.module.css";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Artwork" },
+  { href: "/services", label: "Commissions" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -47,11 +47,11 @@ export default function Navbar() {
         >
       <nav className={styles.nav}>
         {/* Logo */}
-        <Link href="/" className={styles.logo}>
-          <span className={styles.logoInitial}>AM</span>
+        <Link href="/" className={styles.logo} aria-label="Saish Shetmandrekar — home">
+          <span className={styles.logoInitial}>SMK</span>
           <span className={styles.logoText}>
-            <span className={styles.logoName}>Aryan Mehta</span>
-            <span className={styles.logoSub}>Fine Art</span>
+            <span className={styles.logoName}>Saish Shetmandrekar</span>
+            <span className={styles.logoSub}>Artist · Painter · Photographer</span>
           </span>
         </Link>
 
@@ -74,7 +74,7 @@ export default function Navbar() {
         {/* CTA */}
         <div className={styles.actions}>
           <Link href="/contact" className="btn btn-outline" style={{ fontSize: "0.75rem", padding: "0.5rem 1.25rem" }}>
-            Commission Work
+            Let&rsquo;s Collaborate
           </Link>
         </div>
 
@@ -110,7 +110,7 @@ export default function Navbar() {
           ))}
           <li>
             <Link href="/contact" className="btn btn-primary" style={{ marginTop: "0.5rem" }}>
-              Commission Work
+              Let&rsquo;s Collaborate
             </Link>
           </li>
         </ul>

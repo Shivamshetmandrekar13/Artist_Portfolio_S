@@ -51,8 +51,9 @@
   align-items: center;
   justify-content: center;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
 }
 
@@ -92,6 +93,7 @@
   letter-spacing: 0.06em;
   color: var(--color-text-muted);
   padding: 0.5rem 0.875rem;
+  white-space: nowrap;
   border-radius: var(--r-sm);
   transition: color var(--dur-fast) var(--ease),
               background var(--dur-fast) var(--ease);
@@ -204,6 +206,39 @@
 }
 
 /* ── Responsive ── */
+/* The full name and subtitle are wide; give the links room on smaller desktops
+   and tablets, where only the SMK monogram is shown. */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .logoSub {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .logoText {
+    display: none;
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+
+  .link {
+    padding: 0.5rem 0.625rem;
+  }
+
+  .link:hover::after,
+  .link.active::after {
+    width: calc(100% - 1.25rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .logoSub {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .links,
   .actions {

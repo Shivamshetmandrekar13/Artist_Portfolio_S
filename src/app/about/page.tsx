@@ -4,13 +4,13 @@ import ExpandPage, { ExpandHeading, SERIF } from "@/components/ExpandPage";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Learn about Aryan Mehta — his journey, inspirations, and artistic philosophy.",
+  description: "Learn about Saish Shetmandrekar — his journey from Goa, his training in painting and portraiture, and what he tries to capture in his art.",
 };
 
 const FACTS = [
-  { value: "12+", label: "Years painting" },
-  { value: "Mumbai", label: "Bandra studio" },
-  { value: "Oil & mixed media", label: "Primary mediums" },
+  { value: "BFA", label: "Fine Arts Education" },
+  { value: "Goa", label: "Based in India" },
+  { value: "Painting", label: "Portraiture & Mixed Media" },
 ];
 
 export default function AboutPage() {
@@ -22,19 +22,21 @@ export default function AboutPage() {
       title="About Me"
       scrollHint="Scroll to step into the studio"
     >
-      <ExpandHeading eyebrow="Aryan Mehta · Contemporary Fine Artist">
-        I paint what the light leaves behind.
+      <ExpandHeading eyebrow="Saish Shetmandrekar · Visual Artist" long>
+        I paint emotions through light, colour, and the stories hidden in everyday life.
       </ExpandHeading>
 
       <div className="mt-[clamp(0.75rem,2.5vh,1.5rem)] max-w-3xl space-y-4 text-[clamp(0.95rem,1.4vw,1.125rem)] leading-relaxed text-white/85">
         <p>
-          I grew up in Mumbai, between the sea and the monsoon, and I have spent more than twelve years
-          trying to hold on to the moments that pass too quickly. A wet window. A street just before it
-          wakes. The gold of late afternoon on an old wall.
+          I grew up in Goa, surrounded by its vibrant culture, natural beauty, and distinctive way of
+          life. The colours of the landscape, the character of its people, and the stories found in
+          everyday moments have shaped the way I observe and create art.
         </p>
         <p className="hidden [@media(min-width:640px)_and_(min-height:761px)]:block">
-          I work mostly in oil and mixed media from my studio in Bandra. I build each canvas slowly, layer
-          over layer, until it feels less like a picture and more like a memory you can stand inside.
+          A natural curiosity for drawing and colour led me to a Bachelor of Fine Arts, specialising in
+          Painting and Portraiture. Today I try to capture light, shadow, human emotion, and everyday
+          moments &mdash; and beyond the easel, photography, music, and travel keep bringing new
+          perspectives into my work.
         </p>
       </div>
 
@@ -51,10 +53,10 @@ export default function AboutPage() {
 
       <div className="mt-[clamp(1rem,4vh,2.5rem)] flex flex-wrap justify-center gap-4">
         <Link href="/gallery" className="btn btn-primary">
-          View the Collection
+          Explore My Artwork
         </Link>
         <Link href="/contact" className="btn btn-outline !border-white/50 !text-white hover:!border-white">
-          Commission a Piece
+          Commission an Artwork
         </Link>
       </div>
     </ExpandPage>

@@ -160,10 +160,10 @@ export interface ScrollMorphHeroProps {
 
 export default function IntroAnimation({
     images = UNSPLASH_IMAGES,
-    introTitle = "Aryan Mehta — Fine Art",
-    introSubtitle = "SCROLL TO EXPLORE THE ATELIER",
-    activeHeading = "Explore The Collection",
-    activeDescription = "Where classical tradition meets contemporary vision. Scroll through original oil, acrylic, and mixed-media masterpieces crafted by Aryan Mehta.",
+    introTitle = "Saish Shetmandrekar — Visual Artist",
+    introSubtitle = "SCROLL TO EXPLORE MY CREATIVE WORLD",
+    activeHeading = "Explore My Art & Stories",
+    activeDescription = "Discover a collection of paintings, portraits, murals and photographs shaped by my artistic journey.",
     theme = "dark",
     className,
 }: ScrollMorphHeroProps) {
@@ -403,7 +403,7 @@ export default function IntroAnimation({
                         top: "50%",
                         transform: "translate(-50%, -50%)",
                     }}
-                    className="z-20 flex flex-col items-center justify-center text-center pointer-events-none px-4 max-w-xl w-full"
+                    className="z-20 flex flex-col items-center justify-center text-center pointer-events-none max-w-[13rem] px-2 md:px-4 md:max-w-xl w-full"
                 >
                     <motion.h1
                         initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
@@ -414,7 +414,7 @@ export default function IntroAnimation({
                         }
                         transition={{ duration: 1 }}
                         className={cn(
-                            "text-3xl md:text-5xl font-light tracking-tight font-display",
+                            "text-[1.625rem] leading-tight md:text-5xl md:leading-tight font-light tracking-tight font-display text-balance",
                             isDark ? "text-[var(--color-text)]" : "text-gray-800"
                         )}
                     >
@@ -429,7 +429,7 @@ export default function IntroAnimation({
                         }
                         transition={{ duration: 1, delay: 0.2 }}
                         className={cn(
-                            "mt-4 text-xs font-semibold tracking-[0.25em]",
+                            "mt-4 text-[10px] md:text-xs font-semibold leading-relaxed tracking-[0.2em] md:tracking-[0.25em] text-balance",
                             isDark ? "text-[var(--color-gold)]" : "text-gray-500"
                         )}
                     >
@@ -459,7 +459,7 @@ export default function IntroAnimation({
                     </span>
                     <h2
                         className={cn(
-                            "text-3xl md:text-5xl font-light tracking-tight mb-3 font-display",
+                            "text-3xl md:text-5xl font-light tracking-tight mb-3 font-display text-balance",
                             isDark ? "text-[var(--color-text)]" : "text-gray-900"
                         )}
                     >

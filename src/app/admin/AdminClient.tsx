@@ -73,7 +73,7 @@ export default function AdminClient() {
       {/* Top bar */}
       <header className={styles.topbar}>
         <div className={styles.topbarBrand}>
-          <div className={styles.topbarLogo}>AM</div>
+          <div className={styles.topbarLogo}>SMK</div>
           <div>
             <p className={styles.topbarTitle}>Admin Panel</p>
             <p className={styles.topbarSub}>Gallery Management</p>
@@ -153,7 +153,7 @@ function LoginScreen({
   return (
     <div className={styles.loginPage}>
       <form className={styles.loginCard} onSubmit={handleSubmit}>
-        <div className={styles.loginLogo}>AM</div>
+        <div className={styles.loginLogo}>SMK</div>
         <h1 className={styles.loginTitle}>Admin Access</h1>
         <p className={styles.loginSub}>Enter your admin password to continue</p>
         <div className="form-group" style={{ marginTop: "1.5rem" }}>
