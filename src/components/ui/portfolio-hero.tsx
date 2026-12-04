@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ARTIST_PHOTO } from "@/lib/artworks";
 
 // --- BlurText animation component ---
 interface BlurTextProps {
@@ -113,7 +114,7 @@ export default function PortfolioHero({
   lastName = "Shetmandrekar",
   tagline = "Creating stories through colour, culture, and the beauty of everyday life.",
   location = "Visual Artist & Photographer · Goa, India",
-  portraitSrc = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+  portraitSrc = ARTIST_PHOTO,
   portraitAlt = "Portrait of Saish Shetmandrekar",
   scrollTargetId,
   className,

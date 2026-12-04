@@ -14,9 +14,39 @@
   height: 100%;
 }
 
+/* Liquid glass (refraction from GlassSurface) + frost on top:
+   blur is chained after the refraction filter so the edges still bend,
+   while the body reads as frosted. */
 .glass {
   pointer-events: auto;
   transition: box-shadow var(--dur-base) var(--ease);
+}
+
+.glass:global(.glass-surface--svg) {
+  -webkit-backdrop-filter: var(--filter-id) blur(14px) saturate(var(--glass-saturation, 1));
+  backdrop-filter: var(--filter-id) blur(14px) saturate(var(--glass-saturation, 1));
+}
+
+.glass:global(.glass-surface--fallback) {
+  -webkit-backdrop-filter: blur(22px) saturate(1.2) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(1.2) brightness(1.04);
+}
+
+.glass:global(.glass-surface--webgl) :global(.glass-surface__frame) {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Fine grain for the frosted texture */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .header.scrolled .glass {

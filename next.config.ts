@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // Let phones/tablets on the home network load the dev server (npm run dev:mobile)
   allowedDevOrigins: ["192.168.*.*"],
   images: {
+    // AVIF first (smallest), WebP fallback for browsers without it.
+    formats: ["image/avif", "image/webp"],
+    // Keep optimized copies for 30 days; the files in /public/assets rarely change.
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       {
         protocol: "https",

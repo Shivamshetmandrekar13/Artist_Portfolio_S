@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ExpandPage, { ExpandHeading, SERIF } from "@/components/ExpandPage";
+import { CONTACT_PORTRAIT } from "@/lib/artworks";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,8 +18,8 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <ExpandPage
-      src="https://images.unsplash.com/photo-1452802447250-470a88ac82bc?auto=format&fit=crop&w=2400&q=80"
-      alt="A well-used paint palette full of colour"
+      src={CONTACT_PORTRAIT}
+      alt="Painted self-portrait of Saish Shetmandrekar"
       eyebrow="Get In Touch"
       title="Contact"
       scrollHint="Scroll to say hello"

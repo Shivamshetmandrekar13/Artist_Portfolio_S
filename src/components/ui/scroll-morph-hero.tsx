@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { ALL_ARTWORKS } from "@/lib/artworks";
 
 // --- Types ---
 export type AnimationPhase = "scatter" | "line" | "circle" | "bottom-strip";
@@ -121,29 +122,8 @@ const TOTAL_IMAGES = 20;
 const MAX_SCROLL = 3000; // Virtual scroll range
 const TOUCH_MULTIPLIER = 3; // Virtual units per pixel of finger travel
 
-// High-quality Fine Art / Painting Stock Images from Unsplash
-const UNSPLASH_IMAGES = [
-    "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1582561424760-0321d75e81fa?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1576769267415-9642010aa962?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1549887534-1541e9326642?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1579541814924-49fef17c5be5?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1580136579312-94651dfd596d?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1579783928621-7a13d66a62d1?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1536924940846-227afb31e2a5?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1580137189272-c9379f8864fd?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1579783901586-d88db74b4fe4?w=600&auto=format&fit=crop&q=80",
-];
+// The artist's own paintings (first TOTAL_IMAGES of them)
+const DEFAULT_IMAGES = ALL_ARTWORKS.slice(0, TOTAL_IMAGES).map((a) => a.src);
 
 // Helper for linear interpolation
 const lerp = (start: number, end: number, t: number) => start * (1 - t) + end * t;
@@ -159,7 +139,7 @@ export interface ScrollMorphHeroProps {
 }
 
 export default function IntroAnimation({
-    images = UNSPLASH_IMAGES,
+    images = DEFAULT_IMAGES,
     introTitle = "Saish Shetmandrekar — Visual Artist",
     introSubtitle = "SCROLL TO EXPLORE MY CREATIVE WORLD",
     activeHeading = "Explore My Art & Stories",
@@ -172,7 +152,7 @@ export default function IntroAnimation({
     const containerRef = useRef<HTMLDivElement>(null);
 
     const imageList = useMemo(() => {
-        return images && images.length >= TOTAL_IMAGES ? images : UNSPLASH_IMAGES;
+        return images && images.length >= TOTAL_IMAGES ? images : DEFAULT_IMAGES;
     }, [images]);
 
     // --- Container Size ---

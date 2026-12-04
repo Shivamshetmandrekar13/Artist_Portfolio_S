@@ -3,7 +3,7 @@
 /* eslint-disable react-hooks/refs, @next/next/no-img-element */
 import { useCallback, useEffect, useRef } from 'react';
 
-import { proxiedImage } from '@/lib/utils';
+import { proxiedImage, proxiedSrcSet } from '@/lib/utils';
 
 import './ScrollExpand.css';
 
@@ -203,7 +203,17 @@ const ScrollExpand = ({
         playsInline
       />
     ) : (
-      <img ref={mediaRef} className="scroll-expand__media" src={proxiedImage(src, 2048)} alt={alt} draggable={false} />
+      <img
+        ref={mediaRef}
+        className="scroll-expand__media"
+        src={proxiedImage(src, 1920)}
+        srcSet={proxiedSrcSet(src)}
+        sizes="100vw"
+        alt={alt}
+        fetchPriority="high"
+        decoding="async"
+        draggable={false}
+      />
     );
 
   return (

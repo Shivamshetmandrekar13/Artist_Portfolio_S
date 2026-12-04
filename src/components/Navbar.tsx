@@ -42,7 +42,7 @@ export default function Navbar() {
           borderRadius={28}
           distortionScale={-180}
           displace={0.5}
-          backgroundOpacity={scrolled ? 0.6 : 0.1}
+          backgroundOpacity={scrolled ? 0.6 : 0.35}
           className={styles.glass}
         >
       <nav className={styles.nav}>

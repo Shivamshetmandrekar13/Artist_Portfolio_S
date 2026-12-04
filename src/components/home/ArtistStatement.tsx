@@ -11,6 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { ARTWORKS } from "@/lib/artworks";
 import SectionHeader from "./SectionHeader";
 
 // The questionnaire asked for 1–2 sentences, so the quote keeps the first and
@@ -91,8 +92,8 @@ export default function ArtistStatement() {
           >
             <motion.div style={{ y: imageY }} className="absolute -inset-y-[10%] inset-x-0">
               <Image
-                src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1000&q=80"
-                alt="Paint-laden palette and brushes in the studio"
+                src={ARTWORKS.mirror.src}
+                alt={ARTWORKS.mirror.alt}
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"
                 className="object-cover"

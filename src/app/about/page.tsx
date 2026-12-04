@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExpandPage, { ExpandHeading, SERIF } from "@/components/ExpandPage";
+import { ARTWORKS } from "@/lib/artworks";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,8 +17,8 @@ const FACTS = [
 export default function AboutPage() {
   return (
     <ExpandPage
-      src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=2400&q=80"
-      alt="Paint brushes and canvases in the artist's studio"
+      src={ARTWORKS.yellowRoom.src}
+      alt={ARTWORKS.yellowRoom.alt}
       eyebrow="The Artist"
       title="About Me"
       scrollHint="Scroll to step into the studio"
