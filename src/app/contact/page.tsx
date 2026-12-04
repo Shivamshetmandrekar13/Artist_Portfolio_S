@@ -28,16 +28,16 @@ export default function ContactPage() {
         Let&rsquo;s bring your vision to life.
       </ExpandHeading>
 
-      <p className="mt-6 max-w-2xl text-[clamp(0.95rem,1.4vw,1.125rem)] leading-relaxed text-white/85">
+      <p className="mt-6 max-w-2xl text-[clamp(0.95rem,1.4vw,1.125rem)] leading-relaxed text-[var(--color-text)]">
         Have an idea for a painting, portrait, mural, or creative collaboration? I&rsquo;d love to hear
         about it. Share your thoughts, and let&rsquo;s explore how we can bring your vision to life. I
         personally read and respond to every enquiry.
       </p>
 
-      <dl className="mt-10 grid w-full max-w-3xl grid-cols-1 gap-6 border-t border-white/20 pt-6 sm:grid-cols-[1.5fr_1fr_1fr]">
+      <dl className="mt-10 grid w-full max-w-3xl grid-cols-1 gap-6 border-t border-[var(--color-border)] pt-6 sm:grid-cols-[1.5fr_1fr_1fr]">
         {CHANNELS.map(({ label, value, href, note }) => (
           <div key={label} className="flex flex-col items-center gap-1">
-            <dt className="text-[0.65rem] uppercase tracking-[0.2em] text-white/60">{label}</dt>
+            <dt className="text-[0.65rem] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">{label}</dt>
             <dd
               className={`font-light ${label === "Email" ? "text-[clamp(1rem,1.6vw,1.25rem)]" : "text-[clamp(1.1rem,2vw,1.5rem)]"}`}
               style={{ fontFamily: SERIF }}
@@ -45,7 +45,7 @@ export default function ContactPage() {
               {href ? (
                 <a
                   href={href}
-                  className="border-b border-white/30 transition-colors hover:border-white"
+                  className="border-b border-[var(--color-gold-dim)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                   {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 >
                   {value}
@@ -54,7 +54,7 @@ export default function ContactPage() {
                 value
               )}
             </dd>
-            {note && <dd className="text-xs text-white/60">{note}</dd>}
+            {note && <dd className="text-xs text-[var(--color-text-muted)]">{note}</dd>}
           </div>
         ))}
       </dl>

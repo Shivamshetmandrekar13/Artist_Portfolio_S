@@ -69,7 +69,9 @@
      which ate most of the height on wide screens and clipped the bottom). */
   padding: clamp(0.75rem, 3vh, 2.5rem) 6%;
   opacity: 0;
-  will-change: opacity, transform;
+  /* Not `will-change: opacity`: that would cut off backdrop-filter (frosted
+     cards) inside the overlay from the photo behind it. */
+  will-change: transform;
 }
 
 .scroll-expand__title {

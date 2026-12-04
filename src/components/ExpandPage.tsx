@@ -42,11 +42,12 @@ export default function ExpandPage({ src, alt, eyebrow, title, scrollHint, child
         mediaZoom={1.35}
         scrollDistance={1.2}
         holdDistance={0.8}
-        overlayScrim={0.7}
+        overlayScrim={0.45}
         useWindowScroll
       >
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center pt-[var(--nav-h)] text-white">
-          {children}
+        <div className="mx-auto w-full max-w-4xl pt-[var(--nav-h)]">
+          {/* Frosted card in the navbar's glass style, more opaque so the text reads over any painting. */}
+          <div className="glass-card flex flex-col items-center text-[var(--color-text)]">{children}</div>
         </div>
       </ScrollExpand>
     </div>
@@ -66,7 +67,7 @@ export function ExpandHeading({
 }) {
   return (
     <>
-      <p className="text-[0.7rem] font-medium uppercase leading-relaxed tracking-[0.3em] text-white/70">{eyebrow}</p>
+      <p className="text-[0.7rem] font-medium uppercase leading-relaxed tracking-[0.3em] text-[var(--color-gold)]">{eyebrow}</p>
       <h1
         className={`mt-[clamp(0.5rem,1.5vh,1rem)] text-balance font-light leading-[1.05] ${
           long

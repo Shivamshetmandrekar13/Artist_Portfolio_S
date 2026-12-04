@@ -27,7 +27,7 @@ export default function AboutPage() {
         I paint emotions through light, colour, and the stories hidden in everyday life.
       </ExpandHeading>
 
-      <div className="mt-[clamp(0.75rem,2.5vh,1.5rem)] max-w-3xl space-y-4 text-[clamp(0.95rem,1.4vw,1.125rem)] leading-relaxed text-white/85">
+      <div className="mt-[clamp(0.75rem,2.5vh,1.5rem)] max-w-3xl space-y-4 text-[clamp(0.95rem,1.4vw,1.125rem)] leading-relaxed text-[var(--color-text)]">
         <p>
           I grew up in Goa, surrounded by its vibrant culture, natural beauty, and distinctive way of
           life. The colours of the landscape, the character of its people, and the stories found in
@@ -41,10 +41,10 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <dl className="mt-[clamp(1rem,4vh,2.5rem)] grid w-full max-w-3xl grid-cols-3 gap-4 border-t border-white/20 pt-[clamp(0.75rem,2.5vh,1.5rem)]">
+      <dl className="mt-[clamp(1rem,4vh,2.5rem)] grid w-full max-w-3xl grid-cols-3 gap-4 border-t border-[var(--color-border)] pt-[clamp(0.75rem,2.5vh,1.5rem)]">
         {FACTS.map(({ value, label }) => (
           <div key={label} className="flex flex-col items-center gap-1">
-            <dt className="order-2 text-[0.65rem] uppercase tracking-[0.2em] text-white/60">{label}</dt>
+            <dt className="order-2 text-[0.65rem] uppercase tracking-[0.2em] text-[var(--color-text-muted)]">{label}</dt>
             <dd className="order-1 text-[clamp(1.1rem,2.4vw,1.75rem)] font-light" style={{ fontFamily: SERIF }}>
               {value}
             </dd>
@@ -56,7 +56,7 @@ export default function AboutPage() {
         <Link href="/gallery" className="btn btn-primary">
           Explore My Artwork
         </Link>
-        <Link href="/contact" className="btn btn-outline !border-white/50 !text-white hover:!border-white">
+        <Link href="/contact" className="btn btn-outline">
           Commission an Artwork
         </Link>
       </div>
