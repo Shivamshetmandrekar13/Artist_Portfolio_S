@@ -37,7 +37,7 @@ export default function Library({
           The categories, tags and sizes you pick from when adding artworks. Renaming one updates every artwork that uses it.
         </p>
       </div>
-      <div className={cx("grid gap-4 lg:grid-cols-3", !ready && "pointer-events-none opacity-60")} aria-disabled={!ready}>
+      <div className={cx("grid grid-cols-1 gap-4 lg:grid-cols-3", !ready && "pointer-events-none opacity-60")} aria-disabled={!ready}>
         {TAXONOMY_KINDS.map((kind) => (
           <Section key={kind} kind={kind} items={taxonomy.filter((t) => t.kind === kind)} paintings={paintings} />
         ))}

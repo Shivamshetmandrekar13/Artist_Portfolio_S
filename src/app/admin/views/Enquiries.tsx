@@ -82,7 +82,8 @@ export default function Enquiries({
       ) : (
         <>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist">
+            {/* On phones the tabs share one row, each as wide as its label, so every status shows without scrolling. */}
+            <div className="flex gap-0.5 rounded-xl border border-[#E6DCCB] bg-white p-1 sm:gap-1 sm:border-0 sm:bg-transparent sm:p-0" role="tablist">
               {tabs.map((t) => (
                 <button
                   key={t.id}
@@ -91,12 +92,12 @@ export default function Enquiries({
                   aria-selected={filter === t.id}
                   onClick={() => setFilter(t.id)}
                   className={cx(
-                    "flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors",
+                    "flex h-9 min-w-0 grow items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-[0.8125rem] font-medium transition-colors sm:grow-0 sm:gap-2 sm:px-3 sm:text-sm",
                     filter === t.id ? "bg-[#3B2108] text-white" : "text-[#6B4A2B] hover:bg-[#F3EADB]"
                   )}
                 >
                   {t.label}
-                  <span className={cx("rounded-full px-1.5 text-xs", filter === t.id ? "bg-white/20" : "bg-[#F3EADB]")}>{t.count}</span>
+                  <span className={cx("shrink-0 rounded-full px-1.5 text-xs", filter === t.id ? "bg-white/20" : "bg-[#F3EADB]")}>{t.count}</span>
                 </button>
               ))}
             </div>
@@ -112,7 +113,7 @@ export default function Enquiries({
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_1fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
             <ul className="divide-y divide-[#F1E9DB] self-start overflow-hidden rounded-2xl border border-[#EAE0CF] bg-white">
               {shown.length === 0 && <li className="px-5 py-10 text-center text-sm text-[#8A6A4A]">No enquiries here.</li>}
               {shown.map((e) => (

@@ -40,11 +40,11 @@ export default function Overview({
   const recent = enquiries.slice(0, 5);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-[#8A6A4A]">{greeting}, Saish</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Studio overview</h1>
+          <h1 className="mt-0.5 text-2xl font-semibold tracking-tight sm:mt-1 sm:text-3xl">Studio overview</h1>
         </div>
         {/* On phones the floating + button in the tab bar does this. */}
         <div className="hidden sm:block">
@@ -61,20 +61,24 @@ export default function Overview({
             type="button"
             onClick={() => onNavigate(view)}
             className={
-              "group rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 " +
+              "group flex min-w-0 flex-col rounded-2xl border p-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-md sm:p-5 " +
               (accent && value ? "border-[#B45309] bg-[#B45309] text-white" : "border-[#EAE0CF] bg-white")
             }
           >
-            <Icon className={"size-5 " + (accent && value ? "text-white/80" : "text-[#B45309]")} />
-            <p className="mt-3 text-3xl font-semibold tabular-nums">{value}</p>
-            <p className={"mt-0.5 text-sm " + (accent && value ? "text-white/85" : "text-[#8A6A4A]")}>{label}</p>
+            <span className="flex items-center justify-between gap-2">
+              <span className="text-2xl font-semibold leading-none tabular-nums sm:text-3xl">{value}</span>
+              <Icon className={"size-[18px] shrink-0 sm:size-5 " + (accent && value ? "text-white/80" : "text-[#B45309]")} />
+            </span>
+            <span className={"mt-2 text-[0.8125rem] leading-snug sm:text-sm " + (accent && value ? "text-white/85" : "text-[#8A6A4A]")}>
+              {label}
+            </span>
           </button>
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-5">
         <section className="rounded-2xl border border-[#EAE0CF] bg-white lg:col-span-3">
-          <header className="flex items-center justify-between border-b border-[#F1E9DB] px-5 py-4">
+          <header className="flex items-center justify-between border-b border-[#F1E9DB] px-4 py-3 sm:px-5 sm:py-4">
             <h2 className="font-semibold">Latest enquiries</h2>
             <button type="button" onClick={() => onNavigate("enquiries")} className="flex items-center gap-1 text-sm text-[#B45309] hover:underline">
               View all <ArrowRight className="size-4" />
@@ -88,7 +92,7 @@ export default function Overview({
             <ul className="divide-y divide-[#F1E9DB]">
               {recent.map((e) => (
                 <li key={e.id}>
-                  <button type="button" onClick={() => onOpenEnquiry(e.id)} className="flex w-full items-start gap-3 px-5 py-3.5 text-left hover:bg-[#FDFAF4]">
+                  <button type="button" onClick={() => onOpenEnquiry(e.id)} className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-[#FDFAF4] sm:px-5 sm:py-3.5">
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F3EADB] text-sm font-semibold uppercase text-[#6B4A2B]">
                       {e.name.charAt(0)}
                     </span>
@@ -110,7 +114,7 @@ export default function Overview({
         </section>
 
         <section className="rounded-2xl border border-[#EAE0CF] bg-white lg:col-span-2">
-          <header className="flex items-center justify-between border-b border-[#F1E9DB] px-5 py-4">
+          <header className="flex items-center justify-between border-b border-[#F1E9DB] px-4 py-3 sm:px-5 sm:py-4">
             <h2 className="font-semibold">Recently added</h2>
             <button type="button" onClick={() => onNavigate("artworks")} className="flex items-center gap-1 text-sm text-[#B45309] hover:underline">
               All artworks <ArrowRight className="size-4" />
@@ -124,7 +128,7 @@ export default function Overview({
               </Button>
             </div>
           ) : (
-            <ul className="grid grid-cols-3 gap-2 p-4">
+            <ul className="grid grid-cols-3 gap-2 p-3 sm:p-4">
               {paintings.slice(0, 6).map((p) => (
                 <li key={p.id} className="relative aspect-square overflow-hidden rounded-lg bg-[#F3EADB]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

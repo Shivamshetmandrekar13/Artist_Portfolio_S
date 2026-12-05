@@ -211,7 +211,7 @@ export default function ArtworkEditor({
             save();
           }
         }}
-        className="grid gap-6 md:grid-cols-[minmax(0,240px)_1fr]"
+        className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]"
       >
         {/* Image */}
         <div>
