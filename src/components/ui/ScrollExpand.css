@@ -29,6 +29,14 @@
   --se-title-size: 4rem;
 }
 
+/* Page-scroll mode: the stage is the full screen in CSS. lvh (the height with
+   the mobile address bar hidden) does not change as the bar slides in and out,
+   so nothing re-lays out mid-scroll; the photo simply runs under the bar. */
+.scroll-expand:not(.scroll-expand--scroller) .scroll-expand__stage {
+  height: 100vh;
+  height: 100lvh;
+}
+
 .scroll-expand__frame {
   position: absolute;
   inset: 0;
@@ -72,6 +80,18 @@
   /* Not `will-change: opacity`: that would cut off backdrop-filter (frosted
      cards) inside the overlay from the photo behind it. */
   will-change: transform;
+}
+
+/* Keep the content (and the hint) inside the part of the screen that is
+   always visible, even while the address bar is showing. */
+@supports (height: 1svh) {
+  .scroll-expand:not(.scroll-expand--scroller) .scroll-expand__overlay {
+    bottom: calc(100lvh - 100svh);
+  }
+
+  .scroll-expand:not(.scroll-expand--scroller) .scroll-expand__hint {
+    bottom: calc(1.25rem + 100lvh - 100svh);
+  }
 }
 
 /* Holds the content so it can be scrolled up as one piece when it is taller

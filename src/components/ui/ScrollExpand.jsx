@@ -108,6 +108,11 @@ const ScrollExpand = ({
     if (!root || !track || !stage) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Touch scrolling is already smooth (native momentum). Easing on top of it
+    // makes the photo trail the finger and keep moving after it stops, so the
+    // animation follows the scroll directly there. Smoothing stays for mouse
+    // wheels, whose steps are coarse.
+    const directScroll = reduceMotion || window.matchMedia('(pointer: coarse)').matches;
 
     let raf = 0;
     let current = 0;
@@ -123,24 +128,37 @@ const ScrollExpand = ({
     const measureOverflow = () => {
       const overlay = overlayRef.current;
       const inner = overlayInnerRef.current;
-      if (!overlay || !inner || stageH <= 0) return 0;
+      if (!overlay || !inner) return 0;
       const cs = getComputedStyle(overlay);
       const needed = inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      return Math.max(0, Math.ceil(needed - stageH));
+      return Math.max(0, Math.ceil(needed - overlay.clientHeight));
     };
 
+    let trackH = 0;
+    let width = 0;
+    /** Re-reads the layout; returns true if anything that drives it changed. */
     const measure = () => {
       const c = propsRef.current;
-      stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
-      if (stageH <= 0) return;
-      stage.style.height = `${stageH}px`;
+      if (c.useWindowScroll) {
+        // Sized in CSS (100lvh) so it stays put while the mobile address bar
+        // slides in and out; window.innerHeight changes on every slide.
+        stageH = stage.offsetHeight;
+      } else {
+        stageH = root.clientHeight;
+        stage.style.height = `${stageH}px`;
+      }
+      if (stageH <= 0) return false;
       overflow = measureOverflow();
-      track.style.height = `${
+      const nextTrackH = Math.round(
         stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance)) + overflow
-      }px`;
-
-      const w = root.clientWidth || stageH;
-      stage.style.setProperty('--se-title-size', `${clamp(w * 0.075, 20, 84)}px`);
+      );
+      const nextWidth = root.clientWidth || stageH;
+      if (nextTrackH === trackH && nextWidth === width) return false;
+      trackH = nextTrackH;
+      width = nextWidth;
+      track.style.height = `${trackH}px`;
+      stage.style.setProperty('--se-title-size', `${clamp(width * 0.075, 20, 84)}px`);
+      return true;
     };
 
     const scrolled = () =>
@@ -187,7 +205,7 @@ const ScrollExpand = ({
     const onScroll = () => {
       applyShift();
       target = readProgress();
-      if (propsRef.current.smoothing <= 0 || reduceMotion) {
+      if (propsRef.current.smoothing <= 0 || directScroll) {
         current = target;
         applyProgress(current);
         return;
@@ -196,7 +214,12 @@ const ScrollExpand = ({
     };
 
     const onResize = () => {
-      measure();
+      // Address-bar slides and similar no-op resizes: just keep in sync,
+      // without snapping an animation that is in progress.
+      if (!measure()) {
+        onScroll();
+        return;
+      }
       applyShift();
       target = readProgress();
       current = target;

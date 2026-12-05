@@ -206,7 +206,13 @@ body::before {
 }
 
 @media (max-width: 640px) {
-  .glass-card { border-radius: 20px; }
+  /* A smaller blur radius is much cheaper to redraw while the card scrolls,
+     and looks the same through a mostly opaque card. */
+  .glass-card {
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+  }
 }
 
 .card {
