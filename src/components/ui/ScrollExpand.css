@@ -74,6 +74,17 @@
   will-change: transform;
 }
 
+/* Holds the content so it can be scrolled up as one piece when it is taller
+   than the stage (see applyShift); flex-shrink 0 keeps its natural height. */
+.scroll-expand__overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  will-change: transform;
+}
+
 .scroll-expand__title {
   position: absolute;
   inset: 0;

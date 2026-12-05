@@ -74,6 +74,19 @@
   opacity: 0;
 }
 
+.flex-carousel__extra {
+  margin-top: 10px;
+  pointer-events: auto;
+}
+
+/* Arrow-only mode: no drag cursor, and wheel/touch scrolling over the
+   images goes to the page (`contain` would stop it at this box). */
+.flex-carousel[data-static] {
+  cursor: default;
+  overscroll-behavior: auto;
+  touch-action: auto;
+}
+
 .flex-carousel__digits {
   display: inline-flex;
 }

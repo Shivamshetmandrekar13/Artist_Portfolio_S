@@ -127,7 +127,7 @@ export default function PortfolioHero({
   return (
     <div
       className={cn(
-        "relative w-full h-[calc(100vh-var(--nav-h))] min-h-[640px] overflow-hidden bg-transparent text-[var(--color-text)]",
+        "relative w-full h-[calc(100svh-var(--nav-h))] min-h-[600px] overflow-hidden bg-transparent text-[var(--color-text)]",
         className
       )}
     >

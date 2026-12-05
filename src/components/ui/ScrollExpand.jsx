@@ -44,6 +44,7 @@ const ScrollExpand = ({
   const mediaRef = useRef(null);
   const titleRef = useRef(null);
   const overlayRef = useRef(null);
+  const overlayInnerRef = useRef(null);
   const scrimRef = useRef(null);
   const hintRef = useRef(null);
 
@@ -112,28 +113,57 @@ const ScrollExpand = ({
     let current = 0;
     let target = 0;
     let stageH = 0;
+    // How far the revealed content is taller than the stage. When it is, the
+    // pinned section gets that much extra scroll and the content scrolls up
+    // through it before the hold, so nothing is cut off on short screens.
+    let overflow = 0;
+    let shift = -1;
     let running = false;
+
+    const measureOverflow = () => {
+      const overlay = overlayRef.current;
+      const inner = overlayInnerRef.current;
+      if (!overlay || !inner || stageH <= 0) return 0;
+      const cs = getComputedStyle(overlay);
+      const needed = inner.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      return Math.max(0, Math.ceil(needed - stageH));
+    };
 
     const measure = () => {
       const c = propsRef.current;
       stageH = c.useWindowScroll ? window.innerHeight : root.clientHeight;
       if (stageH <= 0) return;
       stage.style.height = `${stageH}px`;
-      track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
+      overflow = measureOverflow();
+      track.style.height = `${
+        stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance)) + overflow
+      }px`;
 
       const w = root.clientWidth || stageH;
       stage.style.setProperty('--se-title-size', `${clamp(w * 0.075, 20, 84)}px`);
     };
 
+    const scrolled = () =>
+      propsRef.current.useWindowScroll ? -track.getBoundingClientRect().top : root.scrollTop;
+
     const readProgress = () => {
       const c = propsRef.current;
       if (!c.enabled) return 1;
       const span = stageH * Math.max(0.01, c.scrollDistance);
-      if (c.useWindowScroll) {
-        const top = track.getBoundingClientRect().top;
-        return clamp(-top / span, 0, 1);
-      }
-      return clamp(root.scrollTop / span, 0, 1);
+      return clamp(scrolled() / span, 0, 1);
+    };
+
+    // Moves the content 1:1 with the scroll once the image has fully opened,
+    // like a normal scroll, so it tracks the finger without lag.
+    const applyShift = () => {
+      const inner = overlayInnerRef.current;
+      if (!inner) return;
+      const c = propsRef.current;
+      const span = c.enabled ? stageH * Math.max(0.01, c.scrollDistance) : 0;
+      const next = overflow ? Math.round(clamp(scrolled() - span, 0, overflow)) : 0;
+      if (next === shift) return;
+      shift = next;
+      inner.style.transform = next ? `translate3d(0, ${-next}px, 0)` : '';
     };
 
     const tick = () => {
@@ -155,6 +185,7 @@ const ScrollExpand = ({
     };
 
     const onScroll = () => {
+      applyShift();
       target = readProgress();
       if (propsRef.current.smoothing <= 0 || reduceMotion) {
         current = target;
@@ -166,12 +197,14 @@ const ScrollExpand = ({
 
     const onResize = () => {
       measure();
+      applyShift();
       target = readProgress();
       current = target;
       applyProgress(current);
     };
 
     measure();
+    applyShift();
     target = readProgress();
     current = target;
     applyProgress(current);
@@ -181,6 +214,8 @@ const ScrollExpand = ({
     window.addEventListener('resize', onResize);
     const ro = new ResizeObserver(onResize);
     ro.observe(root);
+    // Content height changes too (web fonts arriving, text wrapping).
+    if (overlayInnerRef.current) ro.observe(overlayInnerRef.current);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
@@ -230,7 +265,9 @@ const ScrollExpand = ({
             <div ref={scrimRef} className="scroll-expand__scrim" />
             {children ? (
               <div ref={overlayRef} className="scroll-expand__overlay">
-                {children}
+                <div ref={overlayInnerRef} className="scroll-expand__overlay-inner">
+                  {children}
+                </div>
               </div>
             ) : null}
           </div>

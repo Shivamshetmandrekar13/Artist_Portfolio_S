@@ -251,6 +251,9 @@ const FlexCarousel = ({
   index,
   onChange,
   onSelect,
+  controlsRef,
+  gestures = true,
+  children,
   className = '',
   style
 }) => {
@@ -292,7 +295,8 @@ const FlexCarousel = ({
       focusOnClick,
       autoplay,
       interval,
-      captureWheel
+      captureWheel,
+      gestures
     };
     engineRef.current?.wake();
   });
@@ -486,7 +490,11 @@ const FlexCarousel = ({
         dirty = true;
         start();
       };
-      image.src = proxiedImage(item.src);
+      // Phones draw cards at most ~320 CSS px wide at a 2x cap, so 828px
+      // covers them; larger screens keep 1200px. Low priority so the textures
+      // never compete with the images in view when the page first loads.
+      image.fetchPriority = 'low';
+      image.src = proxiedImage(item.src, window.innerWidth < 768 ? 828 : 1200);
       slot.dispose = () => {
         image.onload = null;
         image.onerror = null;
@@ -964,6 +972,7 @@ const FlexCarousel = ({
 
     const onPointerDown = e => {
       if (e.button !== undefined && e.button > 0) return;
+      if (!settingsRef.current?.gestures) return;
       skipIntro();
       const [x, y] = localPoint(e);
       pointer.down = true;
@@ -1085,7 +1094,7 @@ const FlexCarousel = ({
 
     const onWheel = e => {
       const s = settingsRef.current;
-      if (!s || e.ctrlKey) return;
+      if (!s || !s.gestures || e.ctrlKey) return;
       let dx = e.deltaX;
       let dy = e.deltaY;
       if (e.shiftKey && Math.abs(dx) < Math.abs(dy)) {
@@ -1108,7 +1117,7 @@ const FlexCarousel = ({
 
     const onKeyDown = e => {
       const s = settingsRef.current;
-      if (!s) return;
+      if (!s || !s.gestures) return;
       const m = metrics(s);
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
@@ -1185,6 +1194,15 @@ const FlexCarousel = ({
         closeFocus();
         interactedAt = performance.now();
         step(m, delta);
+      },
+      // One card forward/back from wherever the row is; wraps like the keyboard.
+      stepBy: dir => {
+        const s = settingsRef.current;
+        if (!s || !slots.length) return;
+        skipIntro();
+        closeFocus();
+        interactedAt = performance.now();
+        step(metrics(s), dir);
       }
     };
 
@@ -1219,6 +1237,17 @@ const FlexCarousel = ({
     if (index !== undefined && index !== null) engineRef.current?.goToIndex(index);
   }, [index]);
 
+  useEffect(() => {
+    if (!controlsRef) return undefined;
+    controlsRef.current = {
+      next: () => engineRef.current?.stepBy(1),
+      previous: () => engineRef.current?.stepBy(-1)
+    };
+    return () => {
+      controlsRef.current = null;
+    };
+  }, [controlsRef]);
+
   const current = list[active] || list[0];
   const label = current ? current.title || current.alt || `Image ${active + 1}` : '';
 
@@ -1230,19 +1259,27 @@ const FlexCarousel = ({
       role="region"
       aria-roledescription="carousel"
       aria-label="Image carousel"
-      tabIndex={0}
+      tabIndex={gestures ? 0 : undefined}
+      data-static={gestures ? undefined : ''}
     >
       {captions && current && revealed && (
-        <div className="flex-carousel__caption" aria-hidden="true">
-          <span key={active} className="flex-carousel__title">
+        <div className="flex-carousel__caption">
+          <span key={active} className="flex-carousel__title" aria-hidden="true">
             {current.title || current.alt}
             {current.subtitle && <span className="flex-carousel__subtitle">{current.subtitle}</span>}
           </span>
-          <span className="flex-carousel__count" data-hidden={focusOpen ? '' : undefined}>
+          <span className="flex-carousel__count" data-hidden={focusOpen ? '' : undefined} aria-hidden="true">
             <Digits value={active + 1} />
             <span className="flex-carousel__slash">/</span>
             <span>{String(list.length).padStart(2, '0')}</span>
           </span>
+          {children && (
+            // Extra controls under the caption (e.g. arrow buttons). Pointer
+            // presses stop here so they never start a drag on the row.
+            <div className="flex-carousel__extra" onPointerDown={e => e.stopPropagation()}>
+              {children}
+            </div>
+          )}
         </div>
       )}
       <div className="flex-carousel__live" aria-live="polite" aria-atomic="true">

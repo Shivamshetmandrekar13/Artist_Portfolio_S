@@ -31,7 +31,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       {/* Section 1: Hero — Scroll Morph Hero */}
-      <section className="relative w-full h-[calc(100vh-var(--nav-h))] min-h-[720px] overflow-hidden border-b border-[var(--color-border-soft)]">
+      <section className="relative w-full h-[calc(100svh-var(--nav-h))] min-h-[520px] overflow-hidden border-b border-[var(--color-border-soft)]">
         <IntroAnimation
           introTitle="Saish Shetmandrekar — Visual Artist"
           introSubtitle="SCROLL TO EXPLORE MY CREATIVE WORLD"

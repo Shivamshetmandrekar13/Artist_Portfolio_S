@@ -1,10 +1,15 @@
-import type { CSSProperties, JSX } from "react";
+import type { CSSProperties, JSX, ReactNode, RefObject } from "react";
 
 export interface FlexCarouselItem {
   src: string;
   alt?: string;
   title?: string;
   subtitle?: string;
+}
+
+export interface FlexCarouselControls {
+  next: () => void;
+  previous: () => void;
 }
 
 export interface FlexCarouselProps {
@@ -35,6 +40,12 @@ export interface FlexCarouselProps {
   index?: number;
   onChange?: (index: number, item: FlexCarouselItem) => void;
   onSelect?: (index: number, item: FlexCarouselItem) => void;
+  /** Filled with imperative controls: one card forward/back, wrapping at the ends. */
+  controlsRef?: RefObject<FlexCarouselControls | null>;
+  /** Drag, wheel and keyboard navigation. Off: it moves only through controlsRef / index. */
+  gestures?: boolean;
+  /** Rendered under the caption (title + count), e.g. arrow buttons. Needs `captions`. */
+  children?: ReactNode;
   className?: string;
   style?: CSSProperties;
 }

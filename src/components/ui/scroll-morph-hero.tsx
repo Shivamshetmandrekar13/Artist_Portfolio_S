@@ -74,13 +74,13 @@ function FlipCard({
                     )}
                     style={{ backfaceVisibility: "hidden" }}
                 >
-                    {/* Rendered through Next's optimizer like before; `sizes` covers the card at its
-                        largest (1.8x scale, cropped to fill) so each screen fetches only what it needs. */}
+                    {/* `sizes` covers the card at its largest, cropped to fill: 1.8x scale on
+                        desktop (232px), 1.4x on phones (180px), so phones fetch a smaller copy. */}
                     <Image
                         src={src}
                         alt={`artwork-${index}`}
                         fill
-                        sizes="232px"
+                        sizes="(max-width: 767px) 180px, 232px"
                         className="object-cover"
                     />
                     <div
@@ -119,6 +119,8 @@ function FlipCard({
 
 // --- Main Hero Component ---
 const TOTAL_IMAGES = 20;
+/** Ring radius at which the cards are full size (35% of a 412px-wide phone). */
+const RING_REF_RADIUS = 144;
 const MAX_SCROLL = 3000; // Virtual scroll range
 const TOUCH_MULTIPLIER = 3; // Virtual units per pixel of finger travel
 
@@ -352,6 +354,13 @@ export default function IntroAnimation({
 
     const isDark = theme === "dark";
 
+    // Ring geometry, shared by the card layout and the intro text. Below the
+    // reference radius (a ~412px-wide phone) the cards shrink a little faster
+    // than the ring, so its open centre stays wide enough for the title.
+    const circleRadius = Math.min(Math.min(containerSize.width, containerSize.height) * 0.35, 350);
+    const ringScale = Math.min(1, Math.max(0.75, (circleRadius / RING_REF_RADIUS) ** 2));
+    const ringGap = Math.max(2 * (circleRadius - (IMG_HEIGHT * ringScale) / 2) - 12, 120);
+
     return (
         <div
             ref={containerRef}
@@ -382,8 +391,11 @@ export default function IntroAnimation({
                         left: "50%",
                         top: "50%",
                         transform: "translate(-50%, -50%)",
-                    }}
-                    className="z-20 flex flex-col items-center justify-center text-center pointer-events-none max-w-[13rem] px-2 md:px-4 md:max-w-xl w-full"
+                        // Keep the title inside the ring's open centre on every screen width.
+                        maxWidth: `min(36rem, ${ringGap}px)`,
+                        "--ring-gap": `${ringGap}px`,
+                    } as React.CSSProperties}
+                    className="z-20 flex flex-col items-center justify-center text-center pointer-events-none px-1 md:px-4 w-full"
                 >
                     <motion.h1
                         initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
@@ -394,7 +406,7 @@ export default function IntroAnimation({
                         }
                         transition={{ duration: 1 }}
                         className={cn(
-                            "text-[1.625rem] leading-tight md:text-5xl md:leading-tight font-light tracking-tight font-display text-balance",
+                            "text-[min(1.625rem,calc(var(--ring-gap)*0.136))] leading-tight md:text-5xl md:leading-tight font-light tracking-tight font-display text-balance",
                             isDark ? "text-[var(--color-text)]" : "text-gray-800"
                         )}
                     >
@@ -409,7 +421,7 @@ export default function IntroAnimation({
                         }
                         transition={{ duration: 1, delay: 0.2 }}
                         className={cn(
-                            "mt-4 text-[10px] md:text-xs font-semibold leading-relaxed tracking-[0.2em] md:tracking-[0.25em] text-balance",
+                            "mt-[min(1rem,calc(var(--ring-gap)*0.08))] text-[min(10px,calc(var(--ring-gap)*0.056))] md:text-xs font-semibold leading-relaxed tracking-[0.2em] md:tracking-[0.25em] text-balance",
                             isDark ? "text-[var(--color-gold)]" : "text-gray-500"
                         )}
                     >
@@ -473,10 +485,7 @@ export default function IntroAnimation({
 
                             // Responsive Calculations
                             const isMobile = containerSize.width < 768;
-                            const minDimension = Math.min(containerSize.width, containerSize.height);
-
-                            // A. Calculate Circle Position
-                            const circleRadius = Math.min(minDimension * 0.35, 350);
+                            // A. Calculate Circle Position (circleRadius is computed above)
 
                             const circleAngle = (i / TOTAL_IMAGES) * 360;
                             const circleRad = (circleAngle * Math.PI) / 180;
@@ -522,7 +531,7 @@ export default function IntroAnimation({
                                 x: lerp(circlePos.x, arcPos.x, morphValue),
                                 y: lerp(circlePos.y, arcPos.y, morphValue),
                                 rotation: lerp(circlePos.rotation, arcPos.rotation, morphValue),
-                                scale: lerp(1, arcPos.scale, morphValue),
+                                scale: lerp(ringScale, arcPos.scale, morphValue),
                                 opacity: 1,
                             };
                         }
