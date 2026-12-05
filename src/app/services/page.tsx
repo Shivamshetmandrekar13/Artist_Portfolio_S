@@ -23,8 +23,8 @@ const SERVICES = [
 export default function ServicesPage() {
   return (
     <ExpandPage
-      src={ARTWORKS.underwaterGarden.src}
-      alt={ARTWORKS.underwaterGarden.alt}
+      src={ARTWORKS.saree.src}
+      alt={ARTWORKS.saree.alt}
       eyebrow="What I Offer"
       title="Commissions"
       scrollHint="Scroll to see what we can make together"
