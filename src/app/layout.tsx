@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import { Suspense } from "react";
-import Footer from "@/components/Footer";
 import HoneyEmberBackground from "@/components/ui/honey-ember-background";
 
 const cormorant = Cormorant_Garamond({
@@ -37,6 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
+/** Document shell shared by the public site, (site)/layout.tsx, and the admin panel. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior: Next turns off the CSS smooth scroll during route
@@ -45,11 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* Site-wide decorative background, fixed behind all content */}
         <HoneyEmberBackground aria-hidden="true" className="fixed inset-0 -z-10" />
-        <Navbar />
-        <main style={{ paddingTop: "var(--nav-h)" }}>{children}</main>
-        <Suspense fallback={<footer style={{ minHeight: "120px" }} />}>
-          <Footer />
-        </Suspense>
+        {children}
       </body>
     </html>
   );

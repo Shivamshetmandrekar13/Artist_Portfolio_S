@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ExpandPage, { ExpandHeading, SERIF } from "@/components/ExpandPage";
+import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import { CONTACT_PORTRAIT } from "@/lib/artworks";
 
 export const metadata: Metadata = {
@@ -60,9 +61,9 @@ export default function ContactPage() {
       </dl>
 
       <div className="mt-10 flex flex-wrap justify-center gap-4">
-        <a href={`mailto:${EMAIL}?subject=Art%20enquiry`} className="btn btn-primary">
+        <EnquiryButton enquiry="other" className="btn btn-primary">
           Get in Touch
-        </a>
+        </EnquiryButton>
       </div>
     </ExpandPage>
   );

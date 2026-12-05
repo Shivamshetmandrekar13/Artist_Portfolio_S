@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExpandPage, { ExpandHeading, SERIF } from "@/components/ExpandPage";
+import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import { ARTWORKS } from "@/lib/artworks";
 
 export const metadata: Metadata = {
@@ -52,9 +53,9 @@ export default function ServicesPage() {
       </ul>
 
       <div className="mt-[clamp(1rem,4vh,2.5rem)] flex flex-wrap justify-center gap-4">
-        <Link href="/contact" className="btn btn-primary">
+        <EnquiryButton enquiry="commission" className="btn btn-primary">
           Discuss a Project
-        </Link>
+        </EnquiryButton>
         <Link href="/gallery" className="btn btn-outline">
           Explore My Artwork
         </Link>

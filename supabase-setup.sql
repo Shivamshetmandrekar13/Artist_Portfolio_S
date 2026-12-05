@@ -1,9 +1,18 @@
 -- ══════════════════════════════════════════════════════════════════
---  Supabase Setup Script — Artist Portfolio Gallery
---  Run this in: Supabase Dashboard → SQL Editor
+--  Supabase setup — Saish SMK Artspace portfolio
+--  Run in: Supabase Dashboard → SQL Editor → New query → Run.
+--
+--  Safe to run more than once, and safe on an existing project: it only
+--  creates what is missing, replaces the access policies, and seeds the
+--  library without duplicating anything.
+--
+--  Security model: the public (anon / publishable key) can only READ
+--  paintings and the library. Every write — admin edits, image uploads,
+--  enquiries — happens on the server with the secret key, after the
+--  server has checked the admin session or validated the enquiry.
 -- ══════════════════════════════════════════════════════════════════
 
--- 1. Create paintings table
+-- ── 1. Paintings ──────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.paintings (
   id            uuid          DEFAULT gen_random_uuid() PRIMARY KEY,
   title         text          NOT NULL,
@@ -19,106 +28,119 @@ CREATE TABLE IF NOT EXISTS public.paintings (
   updated_at    timestamptz   NOT NULL DEFAULT now()
 );
 
--- 2. Enable Row Level Security
 ALTER TABLE public.paintings ENABLE ROW LEVEL SECURITY;
 
--- 3. Public read policy (anyone can view paintings)
 DROP POLICY IF EXISTS "Public can read paintings" ON public.paintings;
 CREATE POLICY "Public can read paintings"
-  ON public.paintings
-  FOR SELECT
-  TO anon, authenticated
-  USING (true);
+  ON public.paintings FOR SELECT TO anon, authenticated USING (true);
 
--- 4. Policies for paintings management (insert, update, delete)
+-- The old setup let anyone with the public key add, edit and delete
+-- paintings. Writes now go through the server only.
 DROP POLICY IF EXISTS "Allow insert paintings" ON public.paintings;
-CREATE POLICY "Allow insert paintings"
-  ON public.paintings
-  FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (true);
-
 DROP POLICY IF EXISTS "Allow update paintings" ON public.paintings;
-CREATE POLICY "Allow update paintings"
-  ON public.paintings
-  FOR UPDATE
-  TO anon, authenticated
-  USING (true)
-  WITH CHECK (true);
-
 DROP POLICY IF EXISTS "Allow delete paintings" ON public.paintings;
-CREATE POLICY "Allow delete paintings"
-  ON public.paintings
-  FOR DELETE
-  TO anon, authenticated
-  USING (true);
 
--- 5. Auto-update updated_at trigger
-CREATE OR REPLACE FUNCTION update_updated_at()
-RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION public.update_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
 BEGIN
   NEW.updated_at = now();
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$;
 
 DROP TRIGGER IF EXISTS paintings_updated_at ON public.paintings;
 CREATE TRIGGER paintings_updated_at
   BEFORE UPDATE ON public.paintings
-  FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION public.update_updated_at();
 
--- ══════════════════════════════════════════════════════════════════
---  Storage Bucket Setup
---  Dashboard → Storage → New Bucket: "paintings"
---  Set to Public, max file size 5MB, allowed MIME: image/*
--- ══════════════════════════════════════════════════════════════════
+-- ── 2. Library: categories, tags and sizes the artist picks from ──
+CREATE TABLE IF NOT EXISTS public.taxonomy (
+  id          uuid        DEFAULT gen_random_uuid() PRIMARY KEY,
+  kind        text        NOT NULL CHECK (kind IN ('category', 'tag', 'dimension')),
+  name        text        NOT NULL CHECK (char_length(name) BETWEEN 1 AND 60),
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
 
--- Storage policies (run after creating the bucket)
+CREATE UNIQUE INDEX IF NOT EXISTS taxonomy_kind_name_key
+  ON public.taxonomy (kind, lower(name));
+
+ALTER TABLE public.taxonomy ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can read taxonomy" ON public.taxonomy;
+CREATE POLICY "Public can read taxonomy"
+  ON public.taxonomy FOR SELECT TO anon, authenticated USING (true);
+
+-- Starter set, plus everything the existing paintings already use.
+INSERT INTO public.taxonomy (kind, name)
+SELECT 'category', c FROM unnest(ARRAY[
+  'Oil', 'Acrylic', 'Watercolor', 'Mixed Media', 'Charcoal', 'Pastel',
+  'Gouache', 'Pencil', 'UV Mural', 'Mural', 'Digital', 'Other'
+]) AS c
+UNION
+SELECT 'dimension', d FROM unnest(ARRAY[
+  'A4 (8.3 × 11.7 in)', 'A3 (11.7 × 16.5 in)', '12 × 16 in', '16 × 20 in',
+  '18 × 24 in', '24 × 36 in', '30 × 40 in', '36 × 48 in'
+]) AS d
+UNION
+SELECT 'tag', t FROM unnest(ARRAY[
+  'Portrait', 'Landscape', 'Still Life', 'Figurative', 'Interior',
+  'Village Life', 'Goa', 'Culture', 'Nature', 'Master Study', 'Commission'
+]) AS t
+UNION
+SELECT 'category', category FROM public.paintings WHERE category <> ''
+UNION
+SELECT 'dimension', dimensions FROM public.paintings WHERE coalesce(dimensions, '') <> ''
+UNION
+SELECT 'tag', t FROM public.paintings, unnest(tags) AS t WHERE t <> ''
+ON CONFLICT DO NOTHING;
+
+-- ── 3. Enquiries from the website forms ───────────────────────────
+CREATE TABLE IF NOT EXISTS public.enquiries (
+  id              uuid        DEFAULT gen_random_uuid() PRIMARY KEY,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  type            text        NOT NULL CHECK (type IN ('artwork', 'commission', 'collaboration', 'other')),
+  status          text        NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'in_progress', 'closed')),
+  name            text        NOT NULL,
+  email           text        NOT NULL,
+  phone           text,
+  message         text        NOT NULL,
+  budget          text,
+  timeline        text,
+  -- The artwork asked about. The title is copied so the enquiry still
+  -- makes sense if the painting is later deleted.
+  painting_id     uuid        REFERENCES public.paintings (id) ON DELETE SET NULL,
+  painting_title  text,
+  notes           text        NOT NULL DEFAULT '',
+  email_sent      boolean     NOT NULL DEFAULT false
+);
+
+CREATE INDEX IF NOT EXISTS enquiries_created_at_idx ON public.enquiries (created_at DESC);
+
+-- RLS on with no policies: only the server (secret key) can read or
+-- write enquiries. Visitors' contact details are never exposed.
+ALTER TABLE public.enquiries ENABLE ROW LEVEL SECURITY;
+
+-- ── 4. Image storage ──────────────────────────────────────────────
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES (
   'paintings',
   'paintings',
   true,
-  5242880,   -- 5 MB
-  ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+  10485760,  -- 10 MB (the admin panel compresses images before upload)
+  ARRAY['image/jpeg', 'image/png', 'image/webp']
 )
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (id) DO UPDATE
+  SET public = true,
+      file_size_limit = EXCLUDED.file_size_limit,
+      allowed_mime_types = EXCLUDED.allowed_mime_types;
 
--- Allow public to read images
+-- Public bucket: files are served by URL, so no read policy is needed
+-- (and leaving it out stops anyone from listing the bucket's contents).
 DROP POLICY IF EXISTS "Public read paintings storage" ON storage.objects;
-CREATE POLICY "Public read paintings storage"
-  ON storage.objects
-  FOR SELECT
-  TO public
-  USING (bucket_id = 'paintings');
 
--- Allow anon to upload
+-- Uploads use one-time signed URLs issued by the server to the admin.
 DROP POLICY IF EXISTS "Anon can upload paintings" ON storage.objects;
-CREATE POLICY "Anon can upload paintings"
-  ON storage.objects
-  FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (bucket_id = 'paintings');
-
 DROP POLICY IF EXISTS "Anon can delete paintings" ON storage.objects;
-CREATE POLICY "Anon can delete paintings"
-  ON storage.objects
-  FOR DELETE
-  TO anon, authenticated
-  USING (bucket_id = 'paintings');
-
--- ══════════════════════════════════════════════════════════════════
---  Sample data (optional — remove in production)
--- ══════════════════════════════════════════════════════════════════
--- INSERT INTO public.paintings (title, description, category, tags, image_url, year, dimensions, is_available, price)
--- VALUES (
---   'Monsoon in Goa',
---   'A vibrant oil study of the lush coastline during the monsoon season. Rain-soaked palms and the silver shimmer of the Arabian Sea.',
---   'Oil',
---   ARRAY['landscape', 'nature', 'monsoon', 'coastal'],
---   'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
---   2024,
---   '24 × 36 in',
---   true,
---   45000
--- );

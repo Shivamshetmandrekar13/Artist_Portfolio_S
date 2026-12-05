@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Painting, PaintingCategory } from "@/types/painting";
 import { CATEGORIES } from "@/types/painting";
+import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import ParallaxUnfurlingGallery from "@/components/ui/3d-parallax-unfurling-gallery";
 import { Gallery, GalleryGrid, GalleryImage } from "@/components/ui/shared-element-gallery";
 import styles from "./Gallery.module.css";
@@ -12,7 +13,7 @@ interface Props {
 }
 
 export default function GalleryClient({ paintings }: Props) {
-  const [activeCategory, setActiveCategory] = useState<PaintingCategory | "All">("All");
+  const [activeCategory, setActiveCategory] = useState<PaintingCategory>("All");
   const [activeTag, setActiveTag] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -84,7 +85,7 @@ export default function GalleryClient({ paintings }: Props) {
             <button
               key={cat}
               className={`${styles.filterBtn} ${activeCategory === cat ? styles.filterActive : ""}`}
-              onClick={() => setActiveCategory(cat as PaintingCategory)}
+              onClick={() => setActiveCategory(cat)}
             >
               {cat}
             </button>
@@ -203,16 +204,18 @@ function PaintingDetails({ painting }: { painting: Painting }) {
         </div>
       )}
 
-      {painting.is_available && (
-        <a href="/contact" className="btn btn-primary" style={{ marginTop: "1.5rem", justifyContent: "center" }}>
+      {painting.is_available ? (
+        <EnquiryButton
+          artwork={{ id: painting.id, title: painting.title, image_url: painting.image_url }}
+          className="btn btn-primary"
+          style={{ marginTop: "1.5rem", justifyContent: "center" }}
+        >
           Enquire About This Work
-        </a>
-      )}
-
-      {!painting.is_available && (
-        <a href="/contact" className="btn btn-outline" style={{ marginTop: "1.5rem", justifyContent: "center" }}>
+        </EnquiryButton>
+      ) : (
+        <EnquiryButton enquiry="commission" className="btn btn-outline" style={{ marginTop: "1.5rem", justifyContent: "center" }}>
           Commission an Artwork
-        </a>
+        </EnquiryButton>
       )}
     </div>
   );

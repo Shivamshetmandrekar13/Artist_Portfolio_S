@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Brush, Frame, PaintRoller } from "lucide-react";
+import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import SectionHeader from "./SectionHeader";
 
 const OFFERINGS = [
@@ -58,10 +59,10 @@ export default function CallToAction() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <Link href="/contact" className="btn btn-primary group justify-center">
+            <EnquiryButton enquiry="commission" className="btn btn-primary group justify-center">
               Commission an Artwork
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </EnquiryButton>
             <Link href="/gallery" className="btn btn-outline justify-center">
               Explore My Artwork
             </Link>

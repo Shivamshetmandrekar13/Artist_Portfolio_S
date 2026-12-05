@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import GlassSurface from "@/components/ui/GlassSurface";
+import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import styles from "./Navbar.module.css";
 
 const NAV_LINKS = [
@@ -73,9 +74,13 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className={styles.actions}>
-          <Link href="/contact" className="btn btn-outline" style={{ fontSize: "0.75rem", padding: "0.5rem 1.25rem" }}>
+          <EnquiryButton
+            enquiry="collaboration"
+            className="btn btn-outline"
+            style={{ fontSize: "0.75rem", padding: "0.5rem 1.25rem" }}
+          >
             Let&rsquo;s Collaborate
-          </Link>
+          </EnquiryButton>
         </div>
 
         {/* Hamburger */}
@@ -109,9 +114,14 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <Link href="/contact" className="btn btn-primary" style={{ marginTop: "0.5rem" }}>
+            <EnquiryButton
+              enquiry="collaboration"
+              className="btn btn-primary"
+              style={{ marginTop: "0.5rem" }}
+              onClick={() => setMenuOpen(false)}
+            >
               Let&rsquo;s Collaborate
-            </Link>
+            </EnquiryButton>
           </li>
         </ul>
       </div>

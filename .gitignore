@@ -42,3 +42,6 @@ next-env.d.ts
 
 # full-size originals of public/assets (not served)
 /.assets-originals
+
+# The template has no secrets; keep it in git.
+!.env.example

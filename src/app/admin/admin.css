@@ -1,0 +1,58 @@
+/* The site styles headings in Cormorant; in the admin only page titles keep it. */
+.admin-root h2,
+.admin-root h3 {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+/* Admin panel: a calm, solid UI font and background (the site's decorative
+   background sits behind at z-index -10; this covers it). */
+.admin-root {
+  position: relative;
+  min-height: 100dvh;
+  background: #f7f2e9;
+  color: #2b1a0a;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Slide-over panel from the right; full screen on phones. */
+.admin-sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(560px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fffdf9;
+  color: #2b1a0a;
+  box-shadow: -24px 0 80px rgba(43, 26, 10, 0.18);
+}
+.admin-sheet--wide { width: min(760px, 100vw); }
+.admin-sheet[open] { animation: adminSheetIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.admin-sheet::backdrop { background: rgba(43, 26, 10, 0.35); }
+
+.admin-confirm {
+  width: min(420px, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #2b1a0a;
+  box-shadow: 0 30px 80px rgba(43, 26, 10, 0.3);
+}
+.admin-confirm[open] { animation: adminPop 0.18s ease-out both; }
+.admin-confirm::backdrop { background: rgba(43, 26, 10, 0.4); }
+
+.admin-toast { animation: adminPop 0.2s ease-out both; }
+
+@keyframes adminSheetIn { from { transform: translateX(40px); opacity: 0; } }
+@keyframes adminPop { from { transform: translateY(6px) scale(0.98); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sheet[open], .admin-confirm[open], .admin-toast { animation: none; }
+}

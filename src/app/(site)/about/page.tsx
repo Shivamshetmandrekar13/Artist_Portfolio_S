@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EnquiryButton from "@/components/enquiry/EnquiryButton";
 import ExpandPage, { ExpandHeading, SERIF } from "@/components/ExpandPage";
 import { ARTWORKS } from "@/lib/artworks";
 
@@ -56,9 +57,9 @@ export default function AboutPage() {
         <Link href="/gallery" className="btn btn-primary">
           Explore My Artwork
         </Link>
-        <Link href="/contact" className="btn btn-outline">
+        <EnquiryButton enquiry="commission" className="btn btn-outline">
           Commission an Artwork
-        </Link>
+        </EnquiryButton>
       </div>
     </ExpandPage>
   );
