@@ -391,7 +391,8 @@ export default function IntroAnimation({
                         left: "50%",
                         top: "50%",
                         transform: "translate(-50%, -50%)",
-                        // Keep the title inside the ring's open centre on every screen width.
+                        // Keep the title inside the ring's open centre on every screen size; the
+                        // text sizes below scale from --ring-gap, capped at the desktop size.
                         maxWidth: `min(36rem, ${ringGap}px)`,
                         "--ring-gap": `${ringGap}px`,
                     } as React.CSSProperties}
@@ -406,7 +407,7 @@ export default function IntroAnimation({
                         }
                         transition={{ duration: 1 }}
                         className={cn(
-                            "text-[min(1.625rem,calc(var(--ring-gap)*0.136))] leading-tight md:text-5xl md:leading-tight font-light tracking-tight font-display text-balance",
+                            "text-[min(3rem,calc(var(--ring-gap)*0.136))] leading-tight font-light tracking-tight font-display text-balance",
                             isDark ? "text-[var(--color-text)]" : "text-gray-800"
                         )}
                     >
@@ -421,7 +422,7 @@ export default function IntroAnimation({
                         }
                         transition={{ duration: 1, delay: 0.2 }}
                         className={cn(
-                            "mt-[min(1rem,calc(var(--ring-gap)*0.08))] text-[min(10px,calc(var(--ring-gap)*0.056))] md:text-xs font-semibold leading-relaxed tracking-[0.2em] md:tracking-[0.25em] text-balance",
+                            "mt-[min(1rem,calc(var(--ring-gap)*0.08))] text-[min(12px,calc(var(--ring-gap)*0.056))] font-semibold leading-relaxed tracking-[0.2em] md:tracking-[0.25em] text-balance",
                             isDark ? "text-[var(--color-gold)]" : "text-gray-500"
                         )}
                     >
